@@ -1,5 +1,7 @@
-type adbroot, domain, coredomain;
 type adbroot_exec, exec_type, file_type, system_file_type;
+
+userdebug_or_eng(`
+type adbroot, domain, coredomain;
 
 init_daemon_domain(adbroot)
 
@@ -15,3 +17,4 @@ allow adbroot adbroot_data_file:file create_file_perms;
 
 set_prop(adbroot, shell_prop)
 set_prop(adbroot, ctl_adbd_prop)
+')
